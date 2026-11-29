@@ -1,3 +1,4 @@
+import { useAuth } from "../context/AuthContext";
 const Home = () => {
   return <div>Home</div>;
 };
