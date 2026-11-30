@@ -19,6 +19,9 @@ const identifyUserMiddleware = async (req, res, next) => {
       message: "user not authorized",
     });
   }
+  req.user = decoded;
+
+  next();
 };
 
 module.exports = identifyUserMiddleware;

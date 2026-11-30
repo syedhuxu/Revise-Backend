@@ -1,6 +1,5 @@
 // --REQUIREMENTS--
 const postModel = require("../models/post.model");
-const jwt = require("jsonwebtoken");
 const ImageKit = require("@imagekit/nodejs");
 const { toFile } = require("@imagekit/nodejs");
 
@@ -18,7 +17,7 @@ const createPostController = async (req, res) => {
   const post = await postModel.create({
     caption: req.body.caption,
     imgUrl: file.url,
-    user: decoded.id,
+    user: req.user.id,
   });
 
   res.status(201).json({
@@ -28,7 +27,7 @@ const createPostController = async (req, res) => {
 };
 
 const getPostController = async (req, res) => {
-  const userId = decoded.id;
+  const userId = req.user.id;
 
   const posts = await postModel.find({
     user: userId,
@@ -41,7 +40,7 @@ const getPostController = async (req, res) => {
 };
 
 const getPostDetailsController = async (req, res) => {
-  const userId = decoded.id;
+  const userId = req.user.id;
   const postId = req.params.postId;
 
   const post = await postModel.findById(postId);

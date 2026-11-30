@@ -3,7 +3,7 @@ const express = require("express");
 const postController = require("../controllers/post.controller");
 const multer = require("multer");
 const upload = multer({ storage: multer.memoryStorage() });
-const identifyUserMiddleware = require("../middleware/auth.middleware");
+const authMiddleware = require("../middleware/auth.middleware");
 
 const postRouter = express.Router();
 
@@ -11,13 +11,18 @@ const postRouter = express.Router();
 postRouter.post(
   "/",
   upload.single("image"),
+  authMiddleware,
   postController.createPostController,
 );
 
 // --GET-POST API--
-postRouter.get("/", postController.getPostController);
+postRouter.get("/", authMiddleware, postController.getPostController);
 
 // --POST-DETAILS API--
-postRouter.get("/details/:postId", postController.getPostDetailsController);
+postRouter.get(
+  "/details/:postId",
+  authMiddleware,
+  postController.getPostDetailsController,
+);
 
 module.exports = postRouter;
