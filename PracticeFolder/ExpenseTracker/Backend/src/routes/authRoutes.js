@@ -29,6 +29,7 @@ authRouter.post("/register", async (req, res) => {
       email: user.email,
     },
     process.env.JWT_SECRET,
+    { expiresIn: "1d" },
   );
 
   res.cookie("jwt_token", token);
@@ -64,6 +65,7 @@ authRouter.post("/login", async (req, res) => {
       id: user._id,
     },
     process.env.JWT_SECRET,
+    { expiresIn: "1d" },
   );
   res.cookie("jwt_token", token);
 
@@ -75,7 +77,7 @@ authRouter.post("/login", async (req, res) => {
 
 authRouter.post("/logout", (req, res) => {
   // simply clear the token present in the cookie
-  res.clearCookie("token");
+  res.clearCookie("jwt_token");
 
   res.status(200).json({
     message: "User Logged Out Successfully",

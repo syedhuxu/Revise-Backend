@@ -9,6 +9,8 @@ const Home = () => {
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("");
 
+  const [expenses, setExpenses] = useState([]);
+
   const getGreeting = () => {
     const hour = new Date().getHours();
     if (hour < 12) return "Good Morning";
@@ -66,6 +68,22 @@ const Home = () => {
 
           <button type="submit">Add Expense</button>
         </form>
+      </section>
+
+      <section claassName="expense-list-section">
+        {expenses.map((expense, id) => {
+          const currentId = expense._id || expense.id || id;
+
+          return (
+            <div key={currentId} className="expense">
+              <h2>{title}</h2>
+              <p>Amount: ₹{amount}</p>
+              <p>Category:{category}</p>
+              <p>Date</p>
+              <button>Delete</button>
+            </div>
+          );
+        })}
       </section>
     </main>
   );
