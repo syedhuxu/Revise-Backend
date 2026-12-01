@@ -11,7 +11,7 @@ const Home = () => {
 
   const [expenses, setExpenses] = useState([]);
   const totalSpent = expenses.reduce(
-    (sum, item) => sum + Number(item.amount || 0),
+    (sum, item) => sum + Number(item.amount),
     0,
   );
   const getGreeting = () => {
@@ -43,19 +43,24 @@ const Home = () => {
     }
   };
 
-  const fetchExpenses = async () => {
-    try {
-      const res = await api.get("/expenses/getExpenses", {
-        withCredentials: true,
-      });
-      setExpenses(res.data.expenses);
-    } catch (error) {
-      console.error("Error fetching expenses:", error);
-    }
-  };
-
   useEffect(() => {
+    let ignore = false;
+
+    async function fetchExpenses() {
+      try {
+        const res = await api.get("/expenses/getExpenses");
+        if (!ignore) {
+          setExpenses(res.data.expenses);
+        }
+      } catch (error) {
+        console.error("Failed to fetch expenses:", error);
+      }
+    }
+
     fetchExpenses();
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   return (
