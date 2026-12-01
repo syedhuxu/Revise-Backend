@@ -1,16 +1,19 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
+import api from "../api/axios";
 
 const Home = () => {
   const { user, logout } = useAuth();
-  const totalSpent = 0;
 
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("");
 
   const [expenses, setExpenses] = useState([]);
-
+  const totalSpent = expenses.reduce(
+    (sum, item) => sum + Number(item.amount || 0),
+    0,
+  );
   const getGreeting = () => {
     const hour = new Date().getHours();
     if (hour < 12) return "Good Morning";
@@ -18,10 +21,26 @@ const Home = () => {
     return "Good Evening";
   };
 
-  const handleAddExpense = (e) => {
+  const handleAddExpense = async (e) => {
     e.preventDefault();
     if (!title.trim() || !amount || !category.trim()) return;
-    console.log({ title, amount: Number(amount), category });
+    try {
+      const res = await api.post(
+        "/expenses/setExpense",
+        {
+          title,
+          amount,
+          category,
+        },
+        { withCredentials: true },
+      );
+      setExpenses((prevExpenses) => [...prevExpenses, res.data.expense]);
+      setTitle("");
+      setAmount("");
+      setCategory("");
+    } catch (error) {
+      console.error("Error adding expense:", error);
+    }
   };
   return (
     <main>
@@ -70,15 +89,16 @@ const Home = () => {
         </form>
       </section>
 
-      <section claassName="expense-list-section">
+      <section className="expense-list-section">
         {expenses.map((expense, id) => {
           const currentId = expense._id || expense.id || id;
 
           return (
             <div key={currentId} className="expense">
-              <h2>{title}</h2>
-              <p>Amount: ₹{amount}</p>
-              <p>Category:{category}</p>
+              <h2>{expense.title}</h2>
+              <p>Amount: ₹{expense.amount}</p>
+              <p>Category: {expense.category}</p>
+
               <p>Date</p>
               <button>Delete</button>
             </div>

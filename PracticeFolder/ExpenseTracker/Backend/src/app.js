@@ -7,7 +7,12 @@ const app = express();
 const authRouter = require("./routes/authRoutes");
 const expenseRouter = require("./routes/expenseRoutes");
 
-app.use(cors());
+app.use(
+  cors({
+    origin: "http://localhost:5173", // Must match your exact frontend port
+    credentials: true,
+  }),
+);
 app.use(express.json());
 app.use(cookieParser());
 
