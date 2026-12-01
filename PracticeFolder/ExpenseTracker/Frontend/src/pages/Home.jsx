@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import api from "../api/axios";
 
@@ -42,6 +42,22 @@ const Home = () => {
       console.error("Error adding expense:", error);
     }
   };
+
+  const fetchExpenses = async () => {
+    try {
+      const res = await api.get("/expenses/getExpenses", {
+        withCredentials: true,
+      });
+      setExpenses(res.data.expenses);
+    } catch (error) {
+      console.error("Error fetching expenses:", error);
+    }
+  };
+
+  useEffect(() => {
+    fetchExpenses();
+  }, []);
+
   return (
     <main>
       <header className="home-header">
