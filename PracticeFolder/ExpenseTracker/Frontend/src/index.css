@@ -242,3 +242,292 @@ main {
     padding: 1.75rem 1.5rem;
   }
 }
+
+/* Dashboard Layout (overrides login/register centering when .home-header is present) */
+main:has(.home-header) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  align-content: flex-start;
+  gap: 1.5rem;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.home-header,
+.expense-form-section,
+.expense-list-section {
+  width: 100%;
+  max-width: 1440px;
+}
+
+/* Header */
+.home-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 1.15rem 1.5rem;
+  background-color: var(--white);
+  border: 1px solid var(--slate-border);
+  border-top: 4px solid var(--slate);
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(108, 122, 137, 0.06);
+}
+
+.home-header > div:nth-child(1) {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.home-header > div:nth-child(2) {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-right: auto;
+}
+
+.home-header > div:nth-child(3) {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--slate);
+  background-color: var(--slate-soft);
+  border: 1px solid var(--slate-border);
+  border-radius: 999px;
+}
+
+.home-header button {
+  padding: 0.55rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--slate);
+  background-color: var(--white);
+  border: 1.5px solid var(--slate-border);
+  border-radius: 9px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.home-header button:hover {
+  background-color: var(--slate);
+  border-color: var(--slate);
+  color: var(--white);
+}
+
+.home-header button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--slate-ring);
+}
+
+/* Add Expense Form */
+.expense-form-section {
+  background-color: var(--white);
+  border: 1px solid var(--slate-border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(108, 122, 137, 0.06);
+}
+
+.expense-form-section form {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+}
+
+.expense-form-section form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.expense-form-section label {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--slate);
+}
+
+.expense-form-section input {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text-dark);
+  background-color: var(--white);
+  border: 1.5px solid var(--slate-border);
+  border-radius: 10px;
+  outline: none;
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.expense-form-section input::placeholder {
+  color: var(--text-muted);
+}
+
+.expense-form-section input:hover {
+  border-color: rgba(108, 122, 137, 0.45);
+}
+
+.expense-form-section input:focus {
+  border-color: var(--slate);
+  box-shadow: 0 0 0 4px var(--slate-ring);
+}
+
+.expense-form-section button[type="submit"] {
+  padding: 0.82rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--white);
+  background-color: var(--slate);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.expense-form-section button[type="submit"]:hover {
+  background-color: var(--slate-hover);
+}
+
+.expense-form-section button[type="submit"]:active {
+  background-color: var(--slate-active);
+}
+
+.expense-form-section button[type="submit"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--slate-ring);
+}
+
+/* Expense List Grid */
+.expense-list-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 1.15rem;
+}
+
+.expense {
+  background-color: var(--white);
+  border: 1px solid var(--slate-border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  box-shadow: 0 2px 10px rgba(108, 122, 137, 0.05);
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.expense:hover {
+  border-color: rgba(108, 122, 137, 0.4);
+  box-shadow: 0 6px 18px rgba(108, 122, 137, 0.09);
+}
+
+.expense h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  word-break: break-word;
+}
+
+.expense p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--slate);
+}
+
+/* Emphasize Amount */
+.expense p:first-of-type {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* Muted Date */
+.expense p:last-of-type {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.expense button {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0.48rem 0.9rem;
+  font-size: 0.825rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--slate);
+  background-color: var(--slate-soft);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.expense button:hover {
+  color: var(--error-text);
+  background-color: var(--error-bg);
+  border-color: var(--error-border);
+}
+
+.expense button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--slate-ring);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 820px) {
+  .expense-form-section form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .expense-form-section button[type="submit"] {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  main:has(.home-header) {
+    padding: 1.25rem 1rem 2rem;
+    gap: 1.15rem;
+  }
+
+  .home-header {
+    padding: 1rem 1.15rem;
+  }
+
+  .home-header > div:nth-child(2) {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .home-header > div:nth-child(3) {
+    margin-right: auto;
+  }
+
+  .expense-form-section {
+    padding: 1.15rem;
+  }
+
+  .expense-form-section form {
+    grid-template-columns: 1fr;
+  }
+}
