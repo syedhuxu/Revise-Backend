@@ -531,3 +531,7 @@ main:has(.home-header) {
     grid-template-columns: 1fr;
   }
 }
+
+.error-msg{
+  color: #b91c1c;
+}

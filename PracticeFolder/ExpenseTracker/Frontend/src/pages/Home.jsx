@@ -9,6 +9,8 @@ const Home = () => {
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("");
 
+  const [errorMsg, setErrorMsg] = useState("");
+
   const [expenses, setExpenses] = useState([]);
   const totalSpent = expenses.reduce(
     (sum, item) => sum + Number(item.amount),
@@ -23,7 +25,15 @@ const Home = () => {
 
   const handleAddExpense = async (e) => {
     e.preventDefault();
-    if (!title.trim() || !amount || !category.trim()) return;
+    if (!title.trim() || !amount || !category.trim()) {
+      setErrorMsg("Please fill in all fields");
+
+      setTimeout(() => {
+        setErrorMsg("");
+      }, 2000);
+      return;
+    }
+    setErrorMsg("");
     try {
       const res = await api.post(
         "/expenses/setExpense",
@@ -40,6 +50,19 @@ const Home = () => {
       setCategory("");
     } catch (error) {
       console.error("Error adding expense:", error);
+    }
+  };
+
+  const handleDeleteExpense = async (id) => {
+    try {
+      await api.delete(`/expenses/deleteExpense/${id}`, {
+        withCredentials: true,
+      });
+      setExpenses((prevExpenses) =>
+        prevExpenses.filter((expense) => expense._id !== id),
+      );
+    } catch (error) {
+      console.error("Error deleting expense:", error);
     }
   };
 
@@ -107,6 +130,7 @@ const Home = () => {
           </div>
 
           <button type="submit">Add Expense</button>
+          <p className="error-msg">{errorMsg}</p>
         </form>
       </section>
 
@@ -121,7 +145,9 @@ const Home = () => {
               <p>Category: {expense.category}</p>
 
               <p>Date</p>
-              <button>Delete</button>
+              <button onClick={() => handleDeleteExpense(currentId)}>
+                Delete
+              </button>
             </div>
           );
         })}

@@ -16,6 +16,8 @@ const followSchema = new mongoose.Schema(
   {
     timestamps: true,
   },
+  //--Prevents Duplicate followers and followings
+  followSchema.index({ follower: 1, followee: 1 }, { unique: true }),
 );
 
 const followModel = mongoose.model("Follow", followSchema);
