@@ -63,6 +63,7 @@ authRouter.post("/login", async (req, res) => {
   const token = jwt.sign(
     {
       id: user._id,
+      email: user.email,
     },
     process.env.JWT_SECRET,
     { expiresIn: "1d" },
@@ -72,6 +73,7 @@ authRouter.post("/login", async (req, res) => {
   res.status(200).json({
     message: "User Logged In",
     user,
+    token,
   });
 });
 
