@@ -1,8 +1,15 @@
 const followModel = require("../models/follow.model");
+const userModel = require("../models/user.model");
 
 const followUserController = async (req, res) => {
   const followerId = req.user.id;
   const followeeId = req.params.userId;
+
+  const followee = await userModel.findById(followeeId);
+
+  if (!followee) {
+    return res.status(404).json({ message: "User not found." });
+  }
 
   if (followeeId === followerId) {
     return res.status(400).json({ message: "You cannot follow yourself." });
@@ -16,7 +23,7 @@ const followUserController = async (req, res) => {
   if (isAlreadyFollowing) {
     return res
       .status(400)
-      .json({ message: "You are already following this user." });
+      .json({ message: `You are already following ${followee.username}.` });
   }
   const followRecord = await followModel.create({
     follower: followerId,
@@ -24,7 +31,7 @@ const followUserController = async (req, res) => {
   });
 
   res.status(201).json({
-    message: `You are now following: ${req.user.username}`,
+    message: `You are now following: ${followee.username}`,
     follow: followRecord,
   });
 };
