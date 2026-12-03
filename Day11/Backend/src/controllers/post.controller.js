@@ -77,10 +77,34 @@ const likePostController = async (req, res) => {
       message: "Post Not Found",
     });
   }
+
+  const isAlreadyLiked = await likeModel.findOne({
+    user: userId,
+    post: postId,
+  });
+
+  if (isAlreadyLiked) {
+    return res.status(400).json({
+      message: "Post Already Liked",
+    });
+  }
+
+  const like = await likeModel.create({
+    user: userId,
+    post: postId,
+  });
+
+  res.status(200).json({
+    message: "Post Liked Successfully",
+    like,
+  });
 };
+
+const unLikePostController = async (req, res) => {};
 module.exports = {
   createPostController,
   getPostController,
   getPostDetailsController,
   likePostController,
+  unLikePostController,
 };

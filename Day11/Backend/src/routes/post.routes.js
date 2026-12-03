@@ -31,4 +31,11 @@ postRouter.post(
   authMiddleware,
   postController.likePostController,
 );
+
+// --UNLIKE-POST API--
+postRouter.post(
+  "/unlike/:postId",
+  authMiddleware,
+  postController.unLikePostController,
+);
 module.exports = postRouter;

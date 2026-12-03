@@ -12,6 +12,14 @@ const followSchema = new mongoose.Schema(
       ref: "users",
       required: [true, "followee is required"],
     },
+    status: {
+      type: String,
+      default: "pending",
+      enum: {
+        values: ["pending", "accepted", "rejected"],
+        message: "Status must be either pending, accepted or rejected",
+      },
+    },
   },
   {
     timestamps: true,
