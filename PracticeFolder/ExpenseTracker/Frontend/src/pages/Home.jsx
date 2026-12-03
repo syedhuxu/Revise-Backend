@@ -143,8 +143,20 @@ const Home = () => {
               <h2>{expense.title}</h2>
               <p>Amount: ₹{expense.amount}</p>
               <p>Category: {expense.category}</p>
-
-              <p>Date</p>
+              <p>
+                {/* Inside the component where you render the expense card */}
+                <p>
+                  Date:{" "}
+                  {new Date(expense.date).toLocaleString("en-IN", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: true,
+                  })}
+                </p>
+              </p>
               <button onClick={() => handleDeleteExpense(currentId)}>
                 Delete
               </button>
