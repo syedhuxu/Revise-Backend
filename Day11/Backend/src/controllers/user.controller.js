@@ -36,4 +36,25 @@ const followUserController = async (req, res) => {
   });
 };
 
-module.exports = { followUserController };
+const unfollowUserController = async (req, res) => {
+  const followerId = req.user.id;
+  const followeeId = req.params.userId;
+  const followee = await userModel.findById(followeeId);
+
+  const isUserFollowing = await followModel.findOne({
+    follower: followerId,
+    followee: followeeId,
+  });
+
+  if (!isUserFollowing) {
+    return res.status(200).json({
+      message: `You are not following ${followee.username}.`,
+    });
+  }
+  await followModel.findByIdAndDelete(isUserFollowing._id);
+  res.status(200).json({
+    message: `You have unfollowed ${followee.username}.`,
+  });
+};
+
+module.exports = { followUserController, unfollowUserController };

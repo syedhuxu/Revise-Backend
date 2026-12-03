@@ -10,4 +10,10 @@ userRouter.post(
   userController.followUserController,
 );
 
+userRouter.post(
+  "/unfollow/:userId",
+  identifyUserMiddleware,
+  userController.unfollowUserController,
+);
+
 module.exports = userRouter;
