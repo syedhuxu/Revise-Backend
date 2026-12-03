@@ -25,4 +25,10 @@ postRouter.get(
   postController.getPostDetailsController,
 );
 
+// --LIKE-POST API--
+postRouter.post(
+  "/like/:postId",
+  authMiddleware,
+  postController.likePostController,
+);
 module.exports = postRouter;
