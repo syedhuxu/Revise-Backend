@@ -9,7 +9,7 @@ const expenseRouter = require("./routes/expenseRoutes");
 
 app.use(
   cors({
-    origin: "http://localhost:5173", // Must match your exact frontend port
+    origin: process.env.FRONTEND_URI,
     credentials: true,
   }),
 );

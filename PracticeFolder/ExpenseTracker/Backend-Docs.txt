@@ -1,0 +1,26 @@
+//--EXPENSE-TRACKER NEW LEARNINGS--
+---> app.js <---
+1.app.use(
+  cors({
+    origin: process.env.FRONTEND_URI, //a
+    credentials: true, //b
+  }),
+); 
+-->a: It tells the browser to trust and accept API requests coming specifically from your frontend URL (usually a Vite/React app), preventing CORS errors.
+-->b:allows the frontend and backend to send and receive sensitive authentication data—such as cookies, session IDs, or authorization headers—across those two different ports.
+
+---> /src/models/user.model.js <---
+1. mongoose.Schema({},timestamps:true);
+--> timestamps are written after the object brakets
+
+---> /src/models/expense.model.js <---
+1.date: { type: Date, default: Date.now },
+--> it sets the date attribue ,Date.now gets the currernt date.
+2. author: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "users",
+    required: true,
+  },
+  -->here we tell the server that who actually created an expense author is the attribue name,  type:mongoose.Schema.Types.ObjectId tells that it is a mongoose ObjectId,
+  ref:users gives the reference of users Schema
+  
