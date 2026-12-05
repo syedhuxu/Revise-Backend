@@ -41,4 +41,9 @@ Syntex of creating jwt token
 ---> /src/routes/expenseRoutes.js <---
 1.expenseRouter.post("/setExpense", authMiddleware, async (req, res) => {}) Syntex of properly using a middlware
 2.  const expenses = await expenseModel.find({ author: id }); .find({ author: id }): Tells the database to search through every expense saved in the system, and filter only the ones where the author field matches the logged-in user's id. (Without { author: id }, it would return everyone's private expenses!)
-TASK: In postman check if user 'a' can delete the expenses created by user 'b'.
+3. if (expense.author.toString() !== req.user.id) {
+    return res.status(403).json({
+      message: "You are not authorized to delete this expense",
+    });
+}
+by using this we prevented user 'a' deleting user 'b's expesne
