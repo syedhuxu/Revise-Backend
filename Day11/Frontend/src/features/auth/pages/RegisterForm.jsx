@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "../style/form.scss";
 
 const RegisterForm = () => {
@@ -11,6 +12,9 @@ const RegisterForm = () => {
           <input type="password" placeholder="Password" />
           <button>Register</button>
         </form>
+        <p>
+          Already have an account? <Link to="/login">Login</Link>
+        </p>
       </div>
     </main>
   );

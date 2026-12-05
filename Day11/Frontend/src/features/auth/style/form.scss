@@ -137,5 +137,28 @@ main {
     @media (max-width: 480px) {
       padding: 1.75rem 1.5rem;
     }
+    p {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: $text-muted;
+      text-align: center;
+
+      a {
+        color: $slate;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s $ease;
+
+        &:hover {
+          color: $slate-hover;
+        }
+
+        &:focus-visible {
+          outline: none;
+          box-shadow: 0 0 0 4px $slate-ring;
+          border-radius: 4px;
+        }
+      }
+    }
   }
 }
