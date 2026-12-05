@@ -24,3 +24,21 @@
   -->here we tell the server that who actually created an expense author is the attribue name,  type:mongoose.Schema.Types.ObjectId tells that it is a mongoose ObjectId,
   ref:users gives the reference of users Schema
   
+---> /src/routes/authRoutes.js <---
+1.bcrypt.hash(pass,12); is used to hash passwords(use it with await)
+2.  const token = jwt.sign(
+    {
+      id: user._id,
+      email: user.email,
+    },
+    process.env.JWT_SECRET,
+    { expiresIn: "1d" },
+  );
+Syntex of creating jwt token 
+3.bcrypt.compare()is used to compare hashedPasswords
+4.  res.clearCookie("jwt_token");it is used to clear the token present in the cookie (when user logs out)
+
+---> /src/routes/expenseRoutes.js <---
+1.expenseRouter.post("/setExpense", authMiddleware, async (req, res) => {}) Syntex of properly using a middlware
+2.  const expenses = await expenseModel.find({ author: id }); .find({ author: id }): Tells the database to search through every expense saved in the system, and filter only the ones where the author field matches the logged-in user's id. (Without { author: id }, it would return everyone's private expenses!)
+TASK: In postman check if user 'a' can delete the expenses created by user 'b'.

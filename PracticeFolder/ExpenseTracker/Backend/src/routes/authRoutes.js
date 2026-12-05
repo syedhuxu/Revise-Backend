@@ -78,7 +78,6 @@ authRouter.post("/login", async (req, res) => {
 });
 
 authRouter.post("/logout", (req, res) => {
-  // simply clear the token present in the cookie
   res.clearCookie("jwt_token");
 
   res.status(200).json({
