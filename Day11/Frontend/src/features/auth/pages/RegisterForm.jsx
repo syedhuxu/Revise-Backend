@@ -1,15 +1,60 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import axios from "axios";
 import "../style/form.scss";
 
 const RegisterForm = () => {
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const response = await axios.post(
+        "http://localhost:3000/api/auth/register",
+        {
+          username,
+          email,
+          password,
+        },
+        {
+          withCredentials: true,
+        },
+      );
+      setEmail("");
+      setUsername("");
+      setPassword("");
+      console.log(response.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return (
     <main>
       <div className="form-container">
         <h1>Register</h1>
-        <form>
-          <input type="text" placeholder="Username" />
-          <input type="email" placeholder="Email" />
-          <input type="password" placeholder="Password" />
+        <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            placeholder="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
           <button>Register</button>
         </form>
         <p>

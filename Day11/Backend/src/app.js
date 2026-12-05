@@ -1,6 +1,7 @@
 // --REQUIREMENTS--
 const express = require("express");
 const cookieParser = require("cookie-parser");
+const cors = require("cors");
 
 // --ROUTES--
 const authRouter = require("./routes/auth.routes");
@@ -12,6 +13,12 @@ const app = express();
 // --MIDDLEWARE--
 app.use(express.json());
 app.use(cookieParser());
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  }),
+);
 
 // --USING ROUTES--
 app.use("/api/auth", authRouter);
