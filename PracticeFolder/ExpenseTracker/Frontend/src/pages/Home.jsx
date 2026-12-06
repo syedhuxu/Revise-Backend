@@ -13,7 +13,7 @@ const Home = () => {
 
   const [expenses, setExpenses] = useState([]);
   const totalSpent = expenses.reduce(
-    (sum, item) => sum + Number(item.amount),
+    (sum, item) => sum + (Number(item.amount) || 0),
     0,
   );
   const getGreeting = () => {
@@ -143,19 +143,18 @@ const Home = () => {
               <h2>{expense.title}</h2>
               <p>Amount: ₹{expense.amount}</p>
               <p>Category: {expense.category}</p>
+
+              {/* Inside the component where you render the expense card */}
               <p>
-                {/* Inside the component where you render the expense card */}
-                <p>
-                  Date:{" "}
-                  {new Date(expense.date).toLocaleString("en-IN", {
-                    day: "numeric",
-                    month: "short",
-                    year: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    hour12: true,
-                  })}
-                </p>
+                Date:{" "}
+                {new Date(expense.date).toLocaleString("en-IN", {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  hour12: true,
+                })}
               </p>
               <button onClick={() => handleDeleteExpense(currentId)}>
                 Delete

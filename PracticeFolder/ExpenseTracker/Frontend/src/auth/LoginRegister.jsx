@@ -30,7 +30,6 @@ function LoginRegister() {
     try {
       setIsRegisterLoading(true);
       const res = await api.post("/auth/register", { name, email, password });
-      console.log(res.data);
       setName("");
       setEmail("");
       setPassword("");
@@ -65,7 +64,6 @@ function LoginRegister() {
         password: loginPassword,
       });
 
-      console.log(res.data);
       setLoginEmail("");
       setLoginPassword("");
       setLoginError("");

@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
+  const navigate = useNavigate();
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem("user");
     return saved ? JSON.parse(saved) : null;
@@ -16,7 +17,7 @@ export function AuthProvider({ children }) {
   const logout = () => {
     localStorage.removeItem("user");
     setUser(null);
-    useNavigate("/login");
+    navigate("/auth");
   };
   return (
     <AuthContext.Provider value={{ user, login, logout }}>

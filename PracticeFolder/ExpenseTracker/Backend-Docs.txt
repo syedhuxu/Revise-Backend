@@ -46,4 +46,4 @@ Syntex of creating jwt token
       message: "You are not authorized to delete this expense",
     });
 }
-by using this we prevented user 'a' deleting user 'b's expesne
+by using this we prevented user 'a' deleting user 'b's expesnes

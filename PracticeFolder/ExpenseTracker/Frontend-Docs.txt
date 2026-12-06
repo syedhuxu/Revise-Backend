@@ -1,0 +1,39 @@
+ --> /src/api.js <--
+ 1. imported axios , created a variable "api" i which i assigned axios.create({
+    baseURL: VITE_API_URL // backend url pasted in .env
+    withCredentials:true,
+ })
+
+
+ --> /src/context/AuthContext.jsx <--
+ 1.createContext -> a shared empty box
+ 2.useContext -> a kind of key for  the empty box
+ 3.created an empty box -> AuthContext
+ 4.export function AuthProvider({ children }) { — wrapper component jo app ke components ko wrap karega. children matlab jo bhi iske andar likha ho
+ 5.const [user, setUser] = useState(() => { — user current banda hai, setUser usse update karta hai. Function pass karne se yeh code sirf pehle render pe chalta hai, har render pe nahi.
+
+const saved = localStorage.getItem("user"); — browser storage se "user" key uthata hai (string ya null).
+
+return saved ? JSON.parse(saved) : null; — string mila to wapas JS object banao, warna null (logged out).
+6.const login = (userData) => { — login hone pe user object leta hai.
+
+localStorage.setItem("user", JSON.stringify(userData)); — localStorage sirf text rakhta hai, isliye object ko string bana ke save karta hai taake refresh pe login na ude.
+
+setUser(userData); — state update hoti hai, aur jo components user dekh rahe hain woh re-render ho jaate
+
+--> /src/components/ProtectedRoute.jsx <--
+1.export default function ProtectedRoute({ children }) { — jo component iske andar wrap hoga (yahan <Home />), woh children hai.
+
+const { user } = useAuth(); — context se current user nikaala.
+
+if (!user) { — agar user null hai (logged in nahi).
+
+return <Navigate to="/auth" replace />; — Home render kiye bina /auth pe bhej diya. replace se Back dabane pe wapas /home pe bounce nahi hota.
+
+} — if band.
+
+return children; — user mila to jo andar tha (<Home />) wahi dikha do.
+
+--> /src/pages/Home.jsx <--
+1.setExpenses((prevExpenses) => [...prevExpenses, res.data.expense]); — purani array ko mutate kiye bina uski copy bana ke end me naya expense jodta hai.
+2.    const hour = new Date().getHours(); // get hours
