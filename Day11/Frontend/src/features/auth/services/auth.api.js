@@ -28,3 +28,12 @@ export const login = async (email, password) => {
     console.log(error);
   }
 };
+
+export const getMe = async () => {
+  try {
+    const response = await api.get("/me");
+    return response.data;
+  } catch (error) {
+    console.log(error);
+  }
+};
