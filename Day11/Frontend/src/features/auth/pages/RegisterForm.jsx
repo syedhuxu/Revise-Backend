@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
 import "../style/form.scss";
 
 const RegisterForm = () => {
@@ -10,26 +9,6 @@ const RegisterForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    try {
-      const response = await axios.post(
-        "http://localhost:3000/api/auth/register",
-        {
-          username,
-          email,
-          password,
-        },
-        {
-          withCredentials: true,
-        },
-      );
-      setEmail("");
-      setUsername("");
-      setPassword("");
-      console.log(response.data);
-    } catch (error) {
-      console.log(error);
-    }
   };
 
   return (

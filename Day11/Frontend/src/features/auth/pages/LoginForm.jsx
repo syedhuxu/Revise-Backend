@@ -1,5 +1,4 @@
 import { useState } from "react";
-import axios from "axios";
 import { Link } from "react-router-dom";
 import "../style/form.scss";
 const LoginForm = () => {
@@ -8,24 +7,6 @@ const LoginForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    try {
-      const response = await axios.post(
-        "http://localhost:3000/api/auth/login",
-        {
-          email,
-          password,
-        },
-        {
-          withCredentials: true,
-        },
-      );
-      setEmail("");
-      setPassword("");
-      console.log(response.data);
-    } catch (error) {
-      console.log(error);
-    }
   };
 
   return (
