@@ -6,13 +6,18 @@ const LoginForm = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const { handleLogin } = useAuth();
+  const { handleLogin, loading } = useAuth();
+
+  if (loading) {
+    return <h1>Loading</h1>;
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    handleLogin(email, password).then((res) => {
-      console.log(res.data);
-    });
+    handleLogin(email, password);
+
+    setEmail("");
+    setPassword("");
   };
 
   return (
