@@ -9,6 +9,7 @@ export const AuthProvider = ({ children }) => {
 
   const handleLogin = async (email, password) => {
     setLoading(true);
+
     try {
       const respose = await login(email, password);
       setUser(respose.user);
@@ -18,4 +19,23 @@ export const AuthProvider = ({ children }) => {
       setLoading(false);
     }
   };
+  const handleRegister = async (username, email, password) => {
+    setLoading(true);
+    try {
+      const respose = await register(username, email, password);
+      setUser(respose.user);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <AuthContext.Provider
+      value={{ user, loading, handleLogin, handleRegister }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
 };
