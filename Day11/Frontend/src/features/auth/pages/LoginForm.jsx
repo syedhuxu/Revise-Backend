@@ -40,7 +40,7 @@ const LoginForm = () => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
-          <button>Login</button>
+          <button className="button primary-button">Login</button>
         </form>
         <p>
           Don't have an account? <Link to="/register">Register</Link>
