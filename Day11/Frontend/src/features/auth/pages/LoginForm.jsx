@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
@@ -7,7 +8,7 @@ const LoginForm = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const { handleLogin, loading } = useAuth();
+  const { user, handleLogin, loading } = useAuth();
 
   if (loading) {
     return <h1>Loading</h1>;
@@ -15,9 +16,8 @@ const LoginForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    handleLogin(email, password).then(() => {
-      navigate("/");
-    });
+    await handleLogin(email, password);
+    navigate("/");
 
     setEmail("");
     setPassword("");

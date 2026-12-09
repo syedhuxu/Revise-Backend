@@ -32,5 +32,5 @@ export const useAuth = () => {
     }
   };
 
-  return (user, loading, handleLogin, handleRegister);
+  return { user, loading, handleLogin, handleRegister };
 };
