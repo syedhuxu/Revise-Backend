@@ -3,5 +3,6 @@ import { AuthContext } from "../auth.context.jsx";
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
-  return context;
+
+  const { user, setUser, loading, setLoading } = context;
 };
