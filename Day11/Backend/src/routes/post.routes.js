@@ -38,4 +38,7 @@ postRouter.post(
   authMiddleware,
   postController.unLikePostController,
 );
+
+// --FEED-API--
+postRouter.get("/feed", authMiddleware, postController.getFeedController);
 module.exports = postRouter;

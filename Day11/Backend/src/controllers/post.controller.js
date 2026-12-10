@@ -101,10 +101,21 @@ const likePostController = async (req, res) => {
 };
 
 const unLikePostController = async (req, res) => {};
+
+const getFeedController = async (req, res) => {
+  const posts = await postModel.find();
+
+  res.status(200).json({
+    message: "Posts Fetched Successfully",
+    posts,
+  });
+};
+
 module.exports = {
   createPostController,
   getPostController,
   getPostDetailsController,
   likePostController,
   unLikePostController,
+  getFeedController,
 };
