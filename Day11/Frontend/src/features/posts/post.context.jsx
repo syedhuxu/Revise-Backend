@@ -1,9 +1,18 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useState } from "react";
 
 export const PostContext = createContext();
 
-export const postContextProvider = ({ children }) => {
+export const PostContextProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [post, setPost] = useState(null);
   const [feed, setFeed] = useState(null);
+
+  return (
+    <PostContextProvider
+      value={{ loading, setLoading, post, setPost, feed, setFeed }}
+    >
+      {children}
+    </PostContextProvider>
+  );
 };
