@@ -107,7 +107,9 @@ main.feed-page {
           align-items: center;
           gap: 0.25rem;
         }
-
+        .liked {
+          color: #dc2743;
+        }
         button {
           display: inline-flex;
           align-items: center;
