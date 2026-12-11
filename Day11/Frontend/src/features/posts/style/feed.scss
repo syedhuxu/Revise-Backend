@@ -95,7 +95,57 @@ main.feed-page {
         object-fit: cover;
         background-color: $slate-soft;
       }
+      .icons {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.7rem 1.15rem 0.2rem;
 
+        .left,
+        .right {
+          display: flex;
+          align-items: center;
+          gap: 0.25rem;
+        }
+
+        button {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 36px;
+          height: 36px;
+          padding: 0;
+          color: $slate;
+          background-color: transparent;
+          border: none;
+          border-radius: 50%;
+          cursor: pointer;
+          transition:
+            color 0.2s $ease,
+            background-color 0.2s $ease,
+            transform 0.15s $ease;
+
+          svg {
+            width: 22px;
+            height: 22px;
+            display: block;
+          }
+
+          &:hover {
+            color: $text-dark;
+            background-color: $slate-soft;
+          }
+
+          &:active {
+            transform: scale(0.92);
+          }
+
+          &:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(108, 122, 137, 0.22);
+          }
+        }
+      }
       .bottom {
         padding: 0.95rem 1.15rem 1.1rem;
 
