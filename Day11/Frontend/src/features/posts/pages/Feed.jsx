@@ -8,7 +8,8 @@ const Feed = () => {
 
   useEffect(() => {
     handleGetFeed();
-  }, [handleGetFeed]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (loading || !feed) {
     return (
@@ -21,9 +22,9 @@ const Feed = () => {
   return (
     <main className="feed-page">
       <div className="feed">
-        {feed.map((post) => {
-          return <Post user={post.user} post={post} />;
-        })}
+        {feed.map((post) => (
+          <Post key={post._id} user={post.user} post={post} />
+        ))}
       </div>
     </main>
   );

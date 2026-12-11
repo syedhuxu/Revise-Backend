@@ -9,10 +9,10 @@ export const PostContextProvider = ({ children }) => {
   const [feed, setFeed] = useState(null);
 
   return (
-    <PostContextProvider
+    <PostContext.Provider
       value={{ loading, setLoading, post, setPost, feed, setFeed }}
     >
       {children}
-    </PostContextProvider>
+    </PostContext.Provider>
   );
 };

@@ -2,7 +2,7 @@ const Post = ({ user, post }) => {
   return (
     <div className="post">
       <div className="user">
-        <img src={user.profileImg} alt="profile" />
+        <img src={user.profileImage} alt="profile" />
         <p>{user.username}</p>
       </div>
       <img src={post.imgUrl} alt="post" />
