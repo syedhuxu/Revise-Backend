@@ -16,8 +16,12 @@ const Feed = () => {
             src="https://i.pinimg.com/736x/b1/6e/d7/b16ed7786ce5bd090fb9f7638554a4ff.jpg"
             alt="post"
           />
-          <div className="i">
-            <div className="left"></div>
+          <div className="icons">
+            <div className="left">
+              <button></button>
+              <button></button>
+              <button></button>
+            </div>
             <div className="right"></div>
           </div>
           <div className="bottom">
