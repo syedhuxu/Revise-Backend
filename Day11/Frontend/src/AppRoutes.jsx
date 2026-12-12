@@ -11,7 +11,7 @@ function AppRoutes() {
         <Route path="/" element={<Feed />} />
         <Route path="/login" element={<LoginForm />} />
         <Route path="/register" element={<RegisterForm />} />
-        <Route path="create-post" element={CreatePost} />
+        <Route path="create-post" element={<CreatePost />} />
       </Routes>
     </BrowserRouter>
   );

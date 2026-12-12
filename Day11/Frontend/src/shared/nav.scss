@@ -1,5 +1,66 @@
+$slate: #6c7a89;
+$slate-hover: #5a6775;
+$slate-active: #4c5763;
+$slate-border: rgba(108, 122, 137, 0.2);
+$slate-ring: rgba(108, 122, 137, 0.22);
+$white: #ffffff;
+$ease: cubic-bezier(0.4, 0, 0.2, 1);
+
 .nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: flex;
+  align-items: center;
   justify-content: space-between;
   width: 100%;
+  padding: 0.85rem 1.5rem;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid $slate-border;
+
+  p {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: $slate;
+    user-select: none;
+  }
+
+  .button {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: $white;
+    background-color: $slate;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(108, 122, 137, 0.2);
+    transition:
+      background-color 0.2s $ease,
+      box-shadow 0.2s $ease,
+      transform 0.15s $ease;
+
+    &:hover {
+      background-color: $slate-hover;
+      box-shadow: 0 4px 12px rgba(108, 122, 137, 0.28);
+    }
+
+    &:active {
+      background-color: $slate-active;
+      transform: scale(0.97);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 4px $slate-ring;
+    }
+  }
+
+  @media (max-width: 540px) {
+    padding: 0.75rem 1rem;
+  }
 }
