@@ -11,7 +11,8 @@ main.feed-page {
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: center;
   padding: 2rem 1rem 3rem;
   background:
     radial-gradient(

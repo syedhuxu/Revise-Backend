@@ -2,6 +2,7 @@ import Post from "../components/Post";
 import "../style/feed.scss";
 import { usePost } from "../hooks/usePost";
 import { useEffect } from "react";
+import Navbar from "../../../shared/components/Navbar";
 
 const Feed = () => {
   const { feed, handleGetFeed, loading } = usePost();
@@ -21,6 +22,7 @@ const Feed = () => {
 
   return (
     <main className="feed-page">
+      <Navbar />
       <div className="feed">
         {feed.map((post) => (
           <Post key={post._id} user={post.user} post={post} />
