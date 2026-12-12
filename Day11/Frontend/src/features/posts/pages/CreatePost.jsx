@@ -1,12 +1,58 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable no-undef */
+import { useRef, useState } from "react";
+import "../style/create-post.scss";
+import { usePost } from "../hooks/usePost";
+import { useNavigate } from "react-router-dom";
+
 const CreatePost = () => {
+  const navigate = useNavigate();
+
+  const [caption, setCaption] = useState("");
+  const postImageInputFieldRef = useRef(null);
+
+  const { loading, handleCreatePost } = usePost();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const file = postImageInputFieldRef.current.files[0];
+    await handleCreatePost(file, caption);
+    navigate("/");
+  };
+
+  if (loading) {
+    return (
+      <main>
+        <h1>Creating Post...</h1>
+      </main>
+    );
+  }
+
   return (
     <main className="create-post-page">
       <div className="form-container">
         <h1>Create Post</h1>
-        <form>
-          <label htmlFor="postImgage">Select Image</label>
-          <input type="file" name="postImgage" id="postImgage" hidden />
-          <input type="text" name="caption" id="caption" />
+        <form onSubmit={handleSubmit}>
+          <label className="post-image-label" htmlFor="postImgage">
+            Select Image
+          </label>
+          <input
+            ref={postImageInputFieldRef}
+            type="file"
+            name="postImgage"
+            id="postImgage"
+            hidden
+          />
+          <input
+            value={caption}
+            onChange={(e) => {
+              setCaption(e.target.value);
+            }}
+            type="text"
+            name="caption"
+            id="caption"
+            placeholder="Enter Caption"
+          />
           <button className="button">Create</button>
         </form>
       </div>

@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars */
-import { getFeed } from "../services/post.api";
-import { useContext } from "react";
+import { getFeed, createPost } from "../services/post.api";
+import { useContext, useEffect } from "react";
 import { PostContext } from "../post.context";
 
 export const usePost = () => {
@@ -15,10 +15,21 @@ export const usePost = () => {
     setLoading(false);
   };
 
+  const handleCreatePost = async (imageFile, caption) => {
+    setLoading(true);
+
+    const data = await createPost(imageFile, caption);
+    setFeed([data.post, ...feed]);
+    setLoading(false);
+  };
+  useEffect(() => {
+    handleGetFeed();
+  }, []);
   return {
     loading,
     feed,
     post,
     handleGetFeed,
+    handleCreatePost,
   };
 };
