@@ -105,15 +105,17 @@ const unLikePostController = async (req, res) => {};
 const getFeedController = async (req, res) => {
   const user = req.user;
   const posts = await Promise.all(
-    (await postModel.find().populate("user").lean()).map(async (post) => {
-      const isLiked = await likeModel.findOne({
-        user: user.id,
-        post: post._id,
-      });
-      post.isLiked = !!isLiked;
+    (await postModel.find().sort({ _id: -1 }).populate("user").lean()).map(
+      async (post) => {
+        const isLiked = await likeModel.findOne({
+          user: user.id,
+          post: post._id,
+        });
+        post.isLiked = !!isLiked;
 
-      return post;
-    }),
+        return post;
+      },
+    ),
   );
 
   res.status(200).json({
