@@ -123,10 +123,7 @@ const unLikePostController = async (req, res) => {
     });
   }
 
-  const like = await likeModel.findByIdAndDelete({
-    user: userId,
-    post: postId,
-  });
+  const like = await likeModel.findByIdAndDelete(isLiked._id);
 
   res.status(200).json({
     message: "Post UnLiked Successfully",

@@ -1,5 +1,10 @@
 /* eslint-disable no-unused-vars */
-import { getFeed, createPost } from "../services/post.api";
+import {
+  getFeed,
+  createPost,
+  likePost,
+  UnLikePost,
+} from "../services/post.api";
 import { useContext, useEffect } from "react";
 import { PostContext } from "../post.context";
 
@@ -22,14 +27,42 @@ export const usePost = () => {
     setFeed([data.post, ...feed]);
     setLoading(false);
   };
+
+  const handleLike = async (postId) => {
+    try {
+      await likePost(postId);
+      await handleGetFeed();
+    } catch (error) {
+      console.error(
+        "Like error:",
+        error.response?.data?.message || error.message,
+      );
+    }
+  };
+
+  const handleUnLike = async (postId) => {
+    try {
+      await UnLikePost(postId);
+      await handleGetFeed();
+    } catch (error) {
+      console.error(
+        "Unlike error:",
+        error.response?.data?.message || error.message,
+      );
+    }
+  };
+
   useEffect(() => {
     handleGetFeed();
   }, []);
+
   return {
     loading,
     feed,
     post,
     handleGetFeed,
     handleCreatePost,
+    handleLike,
+    handleUnLike,
   };
 };

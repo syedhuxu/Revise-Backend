@@ -1,4 +1,5 @@
-const Post = ({ user, post }) => {
+/* eslint-disable no-unused-vars */
+const Post = ({ user, post, loading, handleLike, handleUnLike }) => {
   return (
     <div className="post">
       <div className="user">
@@ -8,7 +9,11 @@ const Post = ({ user, post }) => {
       <img src={post.imgUrl} alt="post" />
       <div className="icons">
         <div className="left">
-          <button>
+          <button
+            onClick={() => {
+              post.isLiked ? handleUnLike(post._id) : handleLike(post._id);
+            }}
+          >
             <svg
               className={post.isLiked ? "liked" : ""}
               xmlns="http://www.w3.org/2000/svg"

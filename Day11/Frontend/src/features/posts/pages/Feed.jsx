@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import Navbar from "../../../shared/components/Navbar";
 
 const Feed = () => {
-  const { feed, handleGetFeed, loading } = usePost();
+  const { feed, handleGetFeed, loading, handleLike, handleUnLike } = usePost();
 
   useEffect(() => {
     handleGetFeed();
@@ -25,7 +25,14 @@ const Feed = () => {
       <Navbar />
       <div className="feed">
         {feed.map((post) => (
-          <Post key={post._id} user={post.user} post={post} />
+          <Post
+            key={post._id}
+            user={post.user}
+            post={post}
+            loading={loading}
+            handleLike={handleLike}
+            handleUnLike={handleUnLike}
+          />
         ))}
       </div>
     </main>
